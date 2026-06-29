@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Auto Letter Creator</title>
+
+<style>
+body{
+    font-family:Arial,sans-serif;
+    background:#f4f4f4;
+    margin:0;
+    padding:20px;
+}
+.container{
+    max-width:800px;
+    margin:auto;
+    background:#fff;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,.2);
+}
+input,textarea{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+button{
+    background:#007BFF;
+    color:white;
+    border:none;
+    padding:10px 20px;
+    border-radius:5px;
+    cursor:pointer;
+}
+button:hover{
+    background:#0056b3;
+}
+#output{
+    margin-top:20px;
+    padding:15px;
+    border:1px solid #ddd;
+    background:#fafafa;
+    white-space:pre-wrap;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h2>Auto Letter Creator</h2>
+
+<input type="text" id="name" placeholder="Your Name">
+
+<input type="text" id="receiver" placeholder="Receiver Name">
+
+<input type="text" id="subject" placeholder="Subject">
+
+<textarea id="message" rows="5" placeholder="Reason for Letter"></textarea>
+
+<button onclick="createLetter()">Generate Letter</button>
+
+<div id="output"></div>
+</div>
+
+<script>
+function createLetter(){
+let name=document.getElementById("name").value;
+let receiver=document.getElementById("receiver").value;
+let subject=document.getElementById("subject").value;
+let message=document.getElementById("message").value;
+
+let today=new Date().toLocaleDateString();
+
+let letter=`Date: ${today}
+
+To,
+${receiver}
+
+Subject: ${subject}
+
+Dear ${receiver},
+
+${message}
+
+Thank you for your time and consideration.
+
+Sincerely,
+
+${name}`;
+
+document.getElementById("output").textContent=letter;
+}
+</script>
+
+</body>
+</html>
